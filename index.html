@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fichas de Apoyo - macOS Sequoia</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+            font-size: 1.8em;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .members-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .member-btn {
+            background: white;
+            border: none;
+            padding: 20px;
+            border-radius: 15px;
+            font-size: 1.1em;
+            font-weight: 700;
+            color: #667eea;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            transition: all 0.3s;
+        }
+
+        .member-btn:active {
+            transform: scale(0.95);
+        }
+
+        .member-btn.active {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+
+        .back-btn {
+            background: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 25px;
+            font-size: 1em;
+            font-weight: 600;
+            color: #667eea;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        .back-btn:active {
+            transform: scale(0.95);
+        }
+
+        .cards-container {
+            display: none;
+        }
+
+        .cards-container.active {
+            display: block;
+        }
+
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .card-number {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .card h3 {
+            color: #667eea;
+            font-size: 1.3em;
+            margin-bottom: 12px;
+        }
+
+        .card-content {
+            color: #555;
+            line-height: 1.6;
+            font-size: 0.95em;
+        }
+
+        .card-content strong {
+            color: #333;
+        }
+
+        .advice {
+            background: #fff3cd;
+            padding: 12px;
+            border-radius: 8px;
+            margin: 10px 0;
+            border-left: 4px solid #ffc107;
+            font-size: 0.9em;
+        }
+
+        .context {
+            background: #d1ecf1;
+            padding: 12px;
+            border-radius: 8px;
+            margin: 10px 0;
+            border-left: 4px solid #17a2b8;
+            font-size: 0.9em;
+        }
+
+        .warning {
+            background: #f8d7da;
+            padding: 12px;
+            border-radius: 8px;
+            margin: 10px 0;
+            border-left: 4px solid #dc3545;
+            font-size: 0.9em;
+        }
+
+        .talking-point {
+            margin: 8px 0;
+            padding-left: 20px;
+            position: relative;
+            font-size: 0.95em;
+        }
+
+        .talking-point:before {
+            content: "💬";
+            position: absolute;
+            left: 0;
+        }
+
+        .home-view {
+            display: block;
+        }
+
+        .home-view.hidden {
+            display: none;
+        }
+
+        .emoji {
+            font-size: 1.2em;
+            margin-right: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📱 Fichas de Apoyo</h1>
+
+        <!-- Vista inicial con botones de miembros -->
+        <div class="home-view" id="homeView">
+            <div class="members-grid">
+                <button class="member-btn" onclick="showCards('derek')">Derek Marmol</button>
+                <button class="member-btn" onclick="showCards('diego')">Diego Contreras</button>
+                <button class="member-btn" onclick="showCards('daniel')">Daniel Ortiz</button>
+                <button class="member-btn" onclick="showCards('ergil')">Ergil Cardenas</button>
+            </div>
+        </div>
+
+        <!-- Botón de regreso -->
+        <button class="back-btn" id="backBtn" onclick="showHome()">← Volver</button>
+
+        <!-- Fichas de Derek -->
+        <div class="cards-container" id="derek">
+            <div class="card">
+                <span class="card-number">Diapositiva 2</span>
+                <h3>¿Qué es macOS Sequoia?</h3>
+                <div class="card-content">
+                    <div class="advice">
+                        <strong><span class="emoji">💡</span>Cómo empezar:</strong> "Antes de hablar de requisitos, déjenme explicar QUÉ es macOS Sequoia..."
+                    </div>
+                    <div class="talking-point">Hacer conexión: "¿Han visto las secuoyas gigantes? Son los árboles más grandes del mundo, igual que este sistema operativo trae grandes funciones"</div>
+                    <div class="talking-point">Enfatizar: "Es la versión MÁS RECIENTE de macOS, lanzada hace apenas un mes"</div>
+                    <div class="context">
+                        <strong><span class="emoji">ℹ️</span>Contexto extra:</strong> Apple lanza una versión nueva de macOS cada año. Antes de Sequoia estaba Sonoma, y antes Ventura.
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <span class="card-number">Diapositiva 3</span>
+                <h3>Requisitos del Sistema</h3>
+                <div class="card-content">
+                    <div class="advice">
+                        <strong><span class="emoji">💡</span>Transición:</strong> "Ahora que saben qué es, veamos QUÉ necesitas para instalarlo..."
+                    </div>
+                    <div class="talking-point">No leer la lista completa, solo destacar: "Básicamente necesitas una Mac de 2018 en adelante con al menos 4GB de RAM"</div>
+                    <div class="talking-point">Hacer comparación: "Los requisitos son MUY accesibles, casi cualquier Mac moderna lo puede correr"</div>
+                    <div class="warning">
+                        <strong><span class="emoji">⚠️</span>No olvides:</strong> Preparar para la siguiente slide diciendo "Y hablando de la Mac de 2018... la que tenemos aquí cumple perfectamente"
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <span class="card-number">Diapositiva 4</span>
+                <h3>Arquitectura y Tecnología</h3>
+                <div class="card-content">
+                    <div class="advice">
+                        <strong><span class="emoji">💡</span>Estrategia:</strong> Esta es la slide más técnica. No entrar en detalles profundos, mantenerlo simple.
+                    </div>
+                    <div class="talking-point">Analogía útil: "El Kernel es como el corazón del sistema, coordina todo"</div>
+                    <div class="talking-point">Sobre Rosetta 2: "Es como un traductor simultáneo para apps viejas"</div>
+                    <div class="context">
+                        <strong><span class="emoji">ℹ️</span>Por si preguntan:</strong> XNU significa "X is Not Unix" (pero está basado en Unix). Es un juego de palabras nerd de Apple.
+                    </div>
+                    <div class="warning">
+                        <strong><span class="emoji">⚠️</span>Evitar:</strong> Entrar en demasiados detalles técnicos. La audiencia no es de sistemas operativos avanzados.
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <span class="card-number">Diapositiva 5</span>
+                <h3>Seguridad y Privacidad</h3>
+                <div class="card-content">
+                    <div class="advice">
+                        <strong><span class="emoji">💡</span>Enfoque:</strong> Esto es MUY relevante hoy en día. La gente se preocupa por su privacidad.
+                    </div>
+                    <div class="talking-point">Comparación potente: "Mientras en Windows constantemente hay virus, en Mac es MUCHO más raro"</div>
+                    <div class="talking-point">Sobre FileVault: "Tu disco está encriptado. Si te roban la Mac, tus datos están seguros"</div>
+                    <div class="context">
+                        <strong><span class="emoji">ℹ️</span>Dato curioso:</strong> Apple no puede acceder a tus datos encriptados ni aunque quisiera. Ni el FBI ha podido hacerlo en casos legales.
+                    </div>
+                    <div class="talking-point">Cerrar con: "Esta es una de las razones por las que muchas empresas prefieren Mac para sus empleados"</div>
+                </div>
+            </div>
+
+            <div class="card">
+                <span class="card-number">Diapositiva 6</span>
+                <h3>Versiones de Sequoia</h3>
+                <div class="card-content">
+                    <div class="advice">
+                        <strong><span class="emoji">💡</span>Mantenerlo breve:</strong> Esta slide es informativa, no requiere mucha explicación.
+                    </div>
+                    <div class="talking-point">Destacar lo reciente: "La primera versión salió hace apenas un mes, estamos hablando del SO más actual"</div>
+                    <div class="talking-point">Sobre la 15.1: "Esta última actualización es importante porque trae Apple Intelligence completo"</div>
+                    <div class="context">
+                        <strong><span class="emoji">ℹ️</span>Transición:</strong> "Ahora que conocemos el sistema, Diego nos hablará sobre su interfaz..." (pasar el turno)
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Fichas de Diego -->
+        <div class="cards-container" id="diego">
+            <div class="card">
+                <span class="card-number">Diapositiva 7</span>
+                <h3>Interfaz - Diseño General</h3>
+                <div class="card-content">
+                    <div class="advice">
+                        <strong><span class="emoji">💡</span>Apertura:</strong> "Ahora hablemos de lo que REALMENTE ves cuando usas la Mac..."
+                    </div>
+                    <div class="talking-point">Si tienen la Mac ahí: "Pueden ver aquí mismo el Dock en la parte inferior" (señalar)</div>
+                    <div class="talking-point">Comparar: "El Centro de Control es como el Panel de Control de Windows pero mucho más accesible"</div>
+                    <div class="context">
+                        <strong><span class="emoji">ℹ️</span>Dato visual:</strong> El Modo Oscuro no solo se ve bien, también reduce fatiga visual cuando trabajas de noche.
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <span class="card-number">Diapositiva 8</span>
+                <h3>Nuevas Características</h3>
+                <div class="card-content">
+                    <div class="advice">
+                        <strong><span class="emoji">💡</span>Hacer demo mental:</strong> Describir CÓMO funcionan, no solo QUÉ son.
+                    </div>
+                    <div class="talking-point">iPhone Mirroring: "Imaginen: tu teléfono está cargando en otra habitación y puedes ver y responder notificaciones desde la Mac"</div>
+                    <div class="talking-point">Window Tiling: "Arrastras una ventana al borde y automáticamente se ajusta. Windows 11 lo copió de Mac"</div>
+                    <div class="warning">
+                        <strong><span class="emoji">⚠️</span>Importante:</strong> iPhone Mirroring NO funciona en Macs Intel (como la del 2018). Solo mencionar que existe.
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <span class="card-number">Diapositiva 9</span>
+                <h3>Terminal de macOS</h3>
+                <div class="card-content">
+                    <div class="advice">
+                        <strong><span class="emoji">💡</span>Audiencia:</strong> Algunos no sabrán qué es la terminal. Explicar primero.
+                    </div>
+                    <div class="talking-point">Introducción: "La Terminal es la forma de hablarle a la computadora con texto, como en las películas de hackers"</div>
+                    <div class="talking-point">Sobre Zsh: "Es más inteligente que el anterior, te ayuda a escribir comandos sugiriendo opciones"</div>
+                    <div class="context">
+                        <strong><span class="emoji">ℹ️</span>Por qué importa:</strong> Para programadores esto es crucial. macOS es Unix, lo que lo hace perfecto para desarrollo web y apps.
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <span class="card-number">Diapositiva 10 y 11</span>
+                <h3>Comandos de Terminal</h3>
+                <div class="card-content">
+                    <div class="advice">
+                        <strong><span class="emoji">💡</span>Estrategia:</strong> NO leer cada comando. Explicar 2-3 y decir "hay más en la slide"
+                    </div>
+                    <div class="talking-point">Elegir los más interesantes: top (para ver qué consume recursos) y softwareupdate (para actualizar)</div>
+                    <div class="talking-point">Si hay tiempo: "¿Quieren que muestre alguno en vivo?" (si tienes la Mac)</div>
+                    <div class="warning">
+                        <strong><span class="emoji">⚠️</span>Cuidado:</strong> Si haces demo en vivo, practica antes. Un comando que falla te hace ver mal.
+                    </div>
+                    <div class="context">
+                        <strong><span class="emoji">ℹ️</span>Transición:</strong> "Ahora Daniel les hablará sobre las ventanas y la experiencia de usuario..." (pasar turno)
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Fichas de Daniel -->
+        <div class="cards-container" id="daniel">
+            <div class="card">
+                <span class="card-number">Diapositiva 12</span>
+                <h3>Gestión de Ventanas</h3>
+                <div class="card-content">
+                    <div class="advice">
+                        <strong><span class="emoji">💡</span>Apertura:</strong> "Una de las cosas más importantes al usar una computadora es organizar tus ventanas..."
+                    </div>
+                    <div class="talking-point">Window Tiling: Hacer gestos con las manos mostrando cómo arrastras ventanas</div>
+                    <div class="talking-point">Mission Control: "Es como ver tu escritorio desde arriba, ves TODO de un vistazo"</div>
+                    <div class="context">
+                        <strong><span class="emoji">ℹ️</span>Ventaja real:</strong> Estas funciones hacen que puedas trabajar con 10+ ventanas abiertas sin perderte.
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <span class="card-number">Diapositiva 13</span>
+                <h3>Desventajas para Developers</h3>
+                <div class="card-content">
+                    <div class="advice">
+                        <strong><span class="emoji">💡</span>Tono:</strong> Ser honesto pero no negativo. "Nada es perfecto..."
+                    </div>
+                    <div class="talking-point">Precio: "Una MacBook Pro puede costar $1500-3000, una laptop Dell similar quizá $800"</div>
+                    <div class="talking-point">Docker: "Si necesitas correr máquinas virtuales de Linux, puede ser más lento en Mac"</div>
+                    <div class="warning">
+                        <strong><span class="emoji">⚠️</span>Balance:</strong> Después de desventajas, preparar diciendo "Pero tiene ventajas que compensan..."
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <span class="card-number">Diapositiva 14</span>
+                <h3>Ventajas para Developers</h3>
+                <div class="card-content">
+                    <div class="advice">
+                        <strong><span class="emoji">💡</span>Énfasis:</strong> Aquí es donde brillas después de las desventajas.
+                    </div>
+                    <div class="talking-point">Xcode: "Si quieres hacer apps para iPhone, NO HAY OTRA OPCIÓN. Necesitas Mac"</div>
+                    <div class="talking-point">Terminal Unix: "Es como tener Linux con una interfaz bonita"</div>
+                    <div class="context">
+                        <strong><span class="emoji">ℹ️</span>Dato real:</strong> La mayoría de desarrolladores web usan Mac o Linux, muy pocos usan Windows para desarrollo.
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <span class="card-number">Diapositiva 15</span>
+                <h3>Desventajas Usuarios Comunes</h3>
+                <div class="card-content">
+                    <div class="advice">
+                        <strong><span class="emoji">💡</span>Relacionable:</strong> Aquí la audiencia puede identificarse más.
+                    </div>
+                    <div class="talking-point">Precio: Ser específico "$1200 vs $500 por specs similares"</div>
+                    <div class="talking-point">Juegos: "Si eres gamer hardcore, Mac no es tu opción" (conecta con la parte de Ergil)</div>
+                    <div class="talking-point">Curva de aprendizaje: "Si toda tu vida usaste Windows, las primeras semanas serán raras"</div>
+                </div>
+            </div>
+
+            <div class="card">
+                <span class="card-number">Diapositiva 16</span>
+                <h3>Ventajas Usuarios Comunes</h3>
+                <div class="card-content">
+                    <div class="advice">
+                        <strong><span class="emoji">💡</span>Historia personal:</strong> Si tú o alguien que conoces usa Mac, menciona por qué.
+                    </div>
+                    <div class="talking-point">Integración: "Copias algo en tu iPhone y lo pegas en tu Mac. Suena a magia pero funciona"</div>
+                    <div class="talking-point">Seguridad: "Tu abuelita puede usar Mac sin miedo a virus"</div>
+                    <div class="context">
+                        <strong><span class="emoji">ℹ️</span>Transición:</strong> "Y ahora Ergil nos hablará sobre algo importante: gaming..." (drama para el gaming)
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Fichas de Ergil -->
+        <div class="cards-container" id="ergil">
+            <div class="card">
+                <span class="card-number">Diapositiva 17</span>
+                <h3>Gaming en macOS Sequoia</h3>
+                <div class="card-content">
+                    <div class="advice">
+                        <strong><span class="emoji">💡</span>Apertura honesta:</strong> "Hablemos del elefante en la habitación: gaming en Mac..."
+                    </div>
+                    <div class="talking-point">Metal 3: "Es la versión de Apple de DirectX, pero menos popular"</div>
+                    <div class="talking-point">MetalFX: "Como DLSS de NVIDIA, hace que los juegos se vean mejor sin perder FPS"</div>
+                    <div class="context">
+                        <strong><span class="emoji">ℹ️</span>Contexto histórico:</strong> Apple ignoró el gaming por años. Recién desde 2022-2023 están invirtiendo seriamente.
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <span class="card-number">Diapositiva 18</span>
+                <h3>Rendimiento Gaming</h3>
+                <div class="card-content">
+                    <div class="advice">
+                        <strong><span class="emoji">💡</span>Balance:</strong> Mostrar ambos lados sin ser demasiado negativo.
+                    </div>
+                    <div class="talking-point">Pros: "Las M3 tienen GPUs que compiten con laptops gaming, pero..."</div>
+                    <div class="talking-point">Contras: "...el catálogo es limitado y muchos juegos no están disponibles"</div>
+                    <div class="warning">
+                        <strong><span class="emoji">⚠️</span>Ser realista:</strong> Mac NO es para gaming serio. Dejarlo claro desde el inicio.
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <span class="card-number">Diapositiva 19</span>
+                <h3>Juegos Disponibles</h3>
+                <div class="card-content">
+                    <div class="advice">
+                        <strong><span class="emoji">💡</span>Nombres conocidos:</strong> Mencionar los que la audiencia probablemente conoce.
+                    </div>
+                    <div class="talking-point">Baldur's Gate 3: "Ganó Game of the Year 2023 y SÍ está en Mac"</div>
+                    <div class="talking-point">Fortnite: "Dato curioso: ya NO está disponible por el pleito legal entre Epic y Apple"</div>
+                    <div class="context">
+                        <strong><span class="emoji">ℹ️</span>Realidad:</strong> Steam tiene 50,000+ juegos. Mac tiene acceso a quizá 7,000-8,000. Es una fracción.
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <span class="card-number">Diapositiva 20</span>
+                <h3>Gaming en MacBook Pro 2018</h3>
+                <div class="card-content">
+                    <div class="advice">
+                        <strong><span class="emoji">💡</span>Conectar con la Mac presente:</strong> "Y específicamente en ESTA Mac del 2018..."
+                    </div>
+                    <div class="talking-point">Ser directo: "Minecraft, League of Legends, Among Us: sí. Call of Duty, Cyberpunk: olvidate"</div>
+                    <div class="talking-point">Ventiladores: "Si juegas algo pesado, va a sonar como un avión despegando"</div>
+                    <div class="warning">
+                        <strong><span class="emoji">⚠️</span>Expectativas claras:</strong> No prometer lo que no puede hacer. Esta Mac es de 2018 con GPU integrada/vieja.
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <span class="card-number">Diapositiva 21</span>
+                <h3>Recomendaciones Gaming</h3>
+                <div class="card-content">
+                    <div class="advice">
+                        <strong><span class="emoji">💡</span>Soluciones prácticas:</strong> No dejar a la audiencia sin opciones.
+                    </div>
+                    <div class="talking-point">Cloud Gaming: "GeForce NOW es la mejor opción. Juegas en servidores de NVIDIA, no en tu Mac"</div>
+                    <div class="talking-point">Boot Camp: "En Macs Intel puedes instalar Windows y jugar ahí"</div>
+                    <div class="context">
+                        <strong><span class="emoji">ℹ️</span>Cierre perfecto:</strong> "Si eres gamer serio, necesitas una PC o consola. Mac es para TODO LO DEMÁS"
+                    </div>
+                    <div class="advice">
+                        <strong><span class="emoji">💡</span>Transición final:</strong> "Y con esto concluimos nuestro análisis de macOS Sequoia. ¿Preguntas?"
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showCards(member) {
+            document.getElementById('homeView').classList.add('hidden');
+            document.getElementById('backBtn').style.display = 'block';
+            document.querySelectorAll('.cards-container').forEach(container => {
+                container.classList.remove('active');
+            });
+            document.getElementById(member).classList.add('active');
+            window.scrollTo(0, 0);
+        }
+
+        function showHome() {
+            document.getElementById('homeView').classList.remove('hidden');
+            document.getElementById('backBtn').style.display = 'none';
+            document.querySelectorAll('.cards-container').forEach(container => {
+                container.classList.remove('active');
+            });
+            window.scrollTo(0, 0);
+        }
+    </script>
+</body>
+</html>
